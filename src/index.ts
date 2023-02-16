@@ -1,73 +1,108 @@
-import { exec, ExecOptions, execSync, spawn } from "child_process";
+import { exec } from "child_process";
+import { existsSync, mkdirSync } from "fs";
 import { join } from "path";
-import { ConvertMangaParams, CroppingEnum } from "./models";
+import {
+  ConvertMangaOptions,
+  ConvertParams,
+  CroppingEnum,
+  ExecWithStdioOptions,
+} from "./models";
 
-type ExecWithStdioOptions = ExecOptions & {
-  stdio?:
-    | "pipe"
-    | "inherit"
-    | "ignore"
-    | Array<null | NodeJS.WritableStream | number>;
-};
+export class KccNode {
+  private readonly kccPath: string;
+  private readonly outputDir: string;
 
-async function main() {
-  const kcc = join(__dirname, "../kcc/kcc-c2e.py");
+  constructor({ outputDir }: { outputDir: string }) {
+    this.outputDir = outputDir;
+    this.kccPath = join(__dirname, "../kcc/kcc-c2e.py");
+    this.ensureOutputDirectoryExists();
+  }
 
-  const options = convertOptionsToArgs({
-    title: "Nijigahara Holograph",
-    output: join(__dirname, "../tmp/nijigahara"),
-    cropping: CroppingEnum.MARGINS,
-    format: "MOBI",
-    mangaStyle: true,
-    upscale: true,
-    stretch: true,
-  });
-
-  const input = join(__dirname, "../tmp/nijigahara.pdf");
-
-  const command = `python3 ${kcc} ${options} ${input}`;
-
-  const execOptions: ExecWithStdioOptions = {
-    stdio: "inherit",
-  };
-
-  const kccProcess = exec(command, execOptions);
-
-  kccProcess.stdout?.on("data", (data) => {
-    console.log(data.toString());
-  });
-
-  kccProcess.stderr?.on("data", (data) => {
-    console.error(data.toString());
-  });
-
-  kccProcess.on("close", (code) => {
-    console.log(`KCC process exited with code ${code}`);
-  });
-}
-
-function convertOptionsToArgs(options: ConvertMangaParams): string {
-  const optionsArray = Object.keys(options);
-
-  const convertedOptions: string[] = [];
-
-  for (const option of optionsArray) {
-    const camelCaseToDash = option.replace(/([A-Z])/g, "-$1").toLowerCase();
-
-    if (typeof options[option] === "boolean") {
-      convertedOptions.push(`--${camelCaseToDash}`);
-    }
-
-    if (typeof options[option] === "string") {
-      convertedOptions.push(`--${camelCaseToDash}="${options[option]}"`);
-    }
-
-    if (typeof options[option] === "number") {
-      convertedOptions.push(`--${camelCaseToDash}=${options[option]}`);
+  private ensureOutputDirectoryExists(): void {
+    if (!existsSync(this.outputDir)) {
+      mkdirSync(this.outputDir, { recursive: true });
     }
   }
 
-  return convertedOptions.join(" ");
-}
+  public convert({
+    inputFile,
+    convertOptions,
+    verbose = false,
+  }: ConvertParams): void {
+    const inputFileExists = this.checkIfInputFileExists(inputFile);
 
-void main();
+    if (!inputFileExists) {
+      throw new Error(`Input file "${inputFile}" doesn't exist`);
+    }
+
+    const optionsArgs = this.convertOptionsToArgs(
+      convertOptions,
+      this.outputDir
+    );
+
+    const command = `python3 ${this.kccPath} ${optionsArgs} ${inputFile}`;
+
+    const execOptions: ExecWithStdioOptions = {
+      stdio: "inherit",
+    };
+
+    const kccProcess = exec(command, execOptions);
+
+    if (verbose) {
+      kccProcess.stdout?.on("data", (data) => {
+        console.log(data.toString());
+      });
+
+      kccProcess.stderr?.on("data", (data) => {
+        console.error(data.toString());
+      });
+    }
+
+    kccProcess.on("close", (code) => {
+      if (code !== 0) {
+        throw new Error(`KCC process exited with code ${code}`);
+      }
+
+      if (verbose) {
+        console.log(`KCC process exited with code ${code}`);
+      }
+
+      process.exit(code);
+    });
+  }
+
+  private checkIfInputFileExists(inputFile: string): boolean {
+    if (!existsSync(inputFile)) {
+      throw new Error(`Input file "${inputFile}" doesn't exist`);
+    }
+
+    return true;
+  }
+
+  private convertOptionsToArgs(
+    convertOptions: ConvertMangaOptions,
+    outputDir: string
+  ): string {
+    const convertedOptions: string[] = [];
+
+    for (const [option, value] of Object.entries(convertOptions)) {
+      const camelCaseToDash = option.replace(/([A-Z])/g, "-$1").toLowerCase();
+
+      switch (typeof value) {
+        case "boolean":
+          convertedOptions.push(`--${camelCaseToDash}`);
+          break;
+
+        case "string":
+          convertedOptions.push(`--${camelCaseToDash}="${value}"`);
+          break;
+
+        case "number":
+          convertedOptions.push(`--${camelCaseToDash}=${value}`);
+          break;
+      }
+    }
+
+    return `${convertedOptions.join(" ")} --output="${outputDir}"`;
+  }
+}
