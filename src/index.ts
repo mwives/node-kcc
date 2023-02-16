@@ -24,7 +24,7 @@ export class KccNode {
     }
   }
 
-  public convert({
+  public async convert({
     inputFile,
     convertOptions,
     verbose = false,
