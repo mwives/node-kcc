@@ -4,6 +4,7 @@
     "name": "Ives W.",
     "email": "ivesmw@gmail.com"
   },
+  "main": "dist/index.js",
   "version": "1.0.0",
   "description": "Wrapper for the Kindle Comic Converter CLI app",
   "scripts": {
