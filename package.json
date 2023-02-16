@@ -1,19 +1,23 @@
 {
-  "name": "node-kindle-comic-converter",
+  "name": "node-kcc",
+  "author": {
+    "name": "Ives W.",
+    "email": "ivesmw@gmail.com"
+  },
   "version": "1.0.0",
-  "description": "Wrapper for the Kindle Comic Converter app",
+  "description": "Wrapper for the Kindle Comic Converter CLI app",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mwives/node-kindle-comic-converter.git"
+    "url": "git+https://github.com/mwives/node-kcc.git"
   },
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/mwives/node-kindle-comic-converter/issues"
+    "url": "https://github.com/mwives/node-kcc/issues"
   },
-  "homepage": "https://github.com/mwives/node-kindle-comic-converter#readme",
+  "homepage": "https://github.com/mwives/node-kcc#readme",
   "devDependencies": {
     "@types/node": "^18.13.0",
     "ts-node-dev": "^2.0.0",
