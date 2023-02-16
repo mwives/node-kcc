@@ -40,7 +40,7 @@ export class KccNode {
       this.outputDir
     );
 
-    const command = `python3 ${this.kccPath} ${optionsArgs} ${inputFile}`;
+    const command = `python3 ${this.kccPath} ${optionsArgs} "${inputFile}"`;
 
     const execOptions: ExecWithStdioOptions = {
       stdio: "inherit",
