@@ -21,7 +21,7 @@ class KccNode {
             throw new Error(`Input file "${inputFile}" doesn't exist`);
         }
         const optionsArgs = this.convertOptionsToArgs(convertOptions, this.outputDir);
-        const command = `python3 ${this.kccPath} ${optionsArgs} ${inputFile}`;
+        const command = `python3 ${this.kccPath} ${optionsArgs} "${inputFile}"`;
         const execOptions = {
             stdio: "inherit",
         };
