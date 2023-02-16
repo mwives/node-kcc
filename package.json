@@ -1,0 +1,17 @@
+{
+  "name": "node-kindle-comic-converter",
+  "version": "1.0.0",
+  "description": "Wrapper for the Kindle Comic Converter app",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mwives/node-kindle-comic-converter.git"
+  },
+  "license": "GPL-3.0",
+  "bugs": {
+    "url": "https://github.com/mwives/node-kindle-comic-converter/issues"
+  },
+  "homepage": "https://github.com/mwives/node-kindle-comic-converter#readme"
+}
