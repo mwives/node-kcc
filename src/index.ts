@@ -28,7 +28,7 @@ export class KccNode {
     inputFile,
     convertOptions,
     verbose = false,
-  }: ConvertParams): void {
+  }: ConvertParams): Promise<void> {
     const inputFileExists = this.checkIfInputFileExists(inputFile);
 
     if (!inputFileExists) {
@@ -46,28 +46,30 @@ export class KccNode {
       stdio: "inherit",
     };
 
-    const kccProcess = exec(command, execOptions);
-
-    if (verbose) {
-      kccProcess.stdout?.on("data", (data) => {
-        console.log(data.toString());
-      });
-
-      kccProcess.stderr?.on("data", (data) => {
-        console.error(data.toString());
-      });
-    }
-
-    kccProcess.on("close", (code) => {
-      if (code !== 0) {
-        throw new Error(`KCC process exited with code ${code}`);
-      }
+    return new Promise((resolve, reject) => {
+      const kccProcess = exec(command, execOptions);
 
       if (verbose) {
-        console.log(`KCC process exited with code ${code}`);
+        kccProcess.stdout?.on("data", (data) => {
+          console.log(data.toString());
+        });
+
+        kccProcess.stderr?.on("data", (data) => {
+          console.error(data.toString());
+        });
       }
 
-      process.exit(code);
+      kccProcess.on("close", (code) => {
+        if (code !== 0) {
+          reject(new Error(`KCC process exited with code ${code}`));
+        }
+
+        if (verbose) {
+          console.log(`KCC process exited with code ${code}`);
+        }
+
+        resolve();
+      });
     });
   }
 
