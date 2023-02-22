@@ -4,9 +4,10 @@ import { join } from "path";
 import {
   ConvertMangaOptions,
   ConvertParams,
-  CroppingEnum,
   ExecWithStdioOptions,
 } from "./models";
+
+export * from "./models";
 
 export class KccNode {
   private readonly kccPath: string;
