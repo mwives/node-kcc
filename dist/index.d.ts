@@ -1,4 +1,5 @@
 import { ConvertParams } from "./models";
+export * from "./models";
 export declare class KccNode {
     private readonly kccPath;
     private readonly outputDir;
