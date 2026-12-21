@@ -8,7 +8,7 @@ It shells out to KCC's `kcc-c2e` command, so KCC must be installed separately.
 
 ## Requirements
 
-- Node.js 18+
+- Node.js 20+
 - KCC's `kcc-c2e` command on your `PATH`. KCC isn't on PyPI, so install it from GitHub (needs Python 3):
 
   ```sh

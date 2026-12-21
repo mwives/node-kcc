@@ -8,7 +8,6 @@
   "version": "1.0.0",
   "description": "Wrapper for the Kindle Comic Converter CLI app",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
     "prepare": "tsc"
   },
@@ -22,8 +21,7 @@
   },
   "homepage": "https://github.com/mwives/node-kcc#readme",
   "devDependencies": {
-    "@types/node": "^18.13.0",
-    "ts-node-dev": "^2.0.0",
-    "typescript": "^4.9.5"
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
   }
 }
