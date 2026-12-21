@@ -1,5 +1,7 @@
 # node-kcc
 
+> **Not maintained.** I wrote this several years ago and only made it public now. It's very outdated, and I don't plan to update it, fix issues or review PRs. It's here as a reference. Feel free to fork it.
+
 Node.js wrapper for [Kindle Comic Converter](https://github.com/ciromattia/kcc) (KCC). It converts manga and comic archives (CBZ, CBR, PDF, folders) to Kindle-friendly formats from TypeScript or JavaScript.
 
 It shells out to KCC's `kcc-c2e` command, so KCC must be installed separately.
