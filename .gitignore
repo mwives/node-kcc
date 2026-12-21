@@ -104,6 +104,3 @@ typings/
 
 # Dist
 dist
-
-# KCC
-kcc/kindlecomicconverter/__pycache__/*

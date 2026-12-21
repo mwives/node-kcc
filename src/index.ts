@@ -1,6 +1,5 @@
 import { exec } from "child_process";
 import { existsSync, mkdirSync } from "fs";
-import { join } from "path";
 import {
   ConvertMangaOptions,
   ConvertParams,
@@ -13,9 +12,15 @@ export class KccNode {
   private readonly kccPath: string;
   private readonly outputDir: string;
 
-  constructor({ outputDir }: { outputDir: string }) {
+  constructor({
+    outputDir,
+    kccPath = "kcc-c2e",
+  }: {
+    outputDir: string;
+    kccPath?: string;
+  }) {
     this.outputDir = outputDir;
-    this.kccPath = join(__dirname, "../kcc/kcc-c2e.py");
+    this.kccPath = kccPath;
     this.ensureOutputDirectoryExists();
   }
 
@@ -41,7 +46,7 @@ export class KccNode {
       this.outputDir
     );
 
-    const command = `python3 ${this.kccPath} ${optionsArgs} "${inputFile}"`;
+    const command = `${this.kccPath} ${optionsArgs} "${inputFile}"`;
 
     const execOptions: ExecWithStdioOptions = {
       stdio: "inherit",

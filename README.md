@@ -2,13 +2,18 @@
 
 Node.js wrapper for [Kindle Comic Converter](https://github.com/ciromattia/kcc) (KCC). It converts manga and comic archives (CBZ, CBR, PDF, folders) to Kindle-friendly formats from TypeScript or JavaScript.
 
-The KCC command-line script is bundled in `kcc/`, so you don't need to install KCC separately.
+It shells out to KCC's `kcc-c2e` command, so KCC must be installed separately.
 
 ## Requirements
 
 - Node.js 18+
-- Python 3
-- KCC's Python dependencies (Pillow, python-slugify, psutil, etc.). See the [KCC wiki](https://github.com/ciromattia/kcc/wiki) for the full list.
+- KCC's `kcc-c2e` command on your `PATH`. KCC isn't on PyPI, so install it from GitHub (needs Python 3):
+
+  ```sh
+  pip install git+https://github.com/ciromattia/kcc
+  ```
+
+  See the [KCC wiki](https://github.com/ciromattia/kcc/wiki) for platform notes. If `kcc-c2e` lives elsewhere, pass `kccPath` (below).
 
 ## Install
 
@@ -30,7 +35,10 @@ npm run build
 ```ts
 import { KccNode, CroppingEnum } from "node-kcc";
 
-const kcc = new KccNode({ outputDir: "./output" });
+const kcc = new KccNode({
+  outputDir: "./output",
+  // kccPath: "/path/to/kcc-c2e", // optional, defaults to "kcc-c2e" on PATH
+});
 
 await kcc.convert({
   inputFile: "./my-manga/vol-01.cbz",
@@ -58,8 +66,8 @@ await kcc.convert({
 | `stretch` | `boolean` | Stretch images to the device screen |
 | `cropping` | `CroppingEnum` | `DISABLED` (0), `MARGINS` (1), `MARGINS_AND_PAGE_NUMBERS` (2) |
 
-Any other key is passed to KCC as a flag. camelCase becomes kebab-case, so `{ targetSize: 100 }` becomes `--target-size=100`. Booleans become bare flags, and strings and numbers become `--key=value`. See `python3 kcc/kcc-c2e.py --help` for everything KCC supports.
+Any other key is passed to KCC as a flag. camelCase becomes kebab-case, so `{ targetSize: 100 }` becomes `--target-size=100`. Booleans become bare flags, and strings and numbers become `--key=value`. Run `kcc-c2e --help` to see everything KCC supports.
 
 ## License
 
-GPL-3.0. KCC is by Ciro Mattia Gonano and Paweł Jastrzębski, under its own license (see headers in `kcc/`).
+GPL-3.0. KCC is a separate project by Ciro Mattia Gonano and Paweł Jastrzębski, under its own license.
