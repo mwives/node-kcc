@@ -9,7 +9,8 @@
   "description": "Wrapper for the Kindle Comic Converter CLI app",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "prepare": "tsc"
   },
   "repository": {
     "type": "git",

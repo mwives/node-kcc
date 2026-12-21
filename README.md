@@ -25,12 +25,7 @@ Not published to npm. Install straight from GitHub:
 npm install github:mwives/node-kcc
 ```
 
-`dist/` is gitignored, so build after cloning:
-
-```sh
-npm install
-npm run build
-```
+`npm install` builds `dist/` automatically (via the `prepare` script).
 
 ## Usage
 
